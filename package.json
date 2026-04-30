@@ -1,0 +1,26 @@
+{
+  "name": "restaurantos-agent",
+  "version": "1.0.0",
+  "description": "Agente local de impresion para RestaurantOS",
+  "main": "agent.js",
+  "bin": "agent.js",
+  "scripts": {
+    "start": "node agent.js",
+    "build": "pkg . --targets node18-win-x64 --output dist/restaurantos-agent.exe --compress GZip",
+    "release": "node scripts/release.js"
+  },
+  "pkg": {
+    "assets": [
+      "updater.bat"
+    ],
+    "targets": [
+      "node18-win-x64"
+    ]
+  },
+  "dependencies": {
+    "socket.io-client": "^4.7.5"
+  },
+  "devDependencies": {
+    "pkg": "^5.8.1"
+  }
+}
